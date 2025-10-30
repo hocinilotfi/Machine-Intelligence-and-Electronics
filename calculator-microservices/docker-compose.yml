@@ -1,0 +1,30 @@
+version: "3.9"
+services:
+  gateway:
+    build: ./gateway
+    ports:
+      - "8000:8000"
+    depends_on:
+      - sum-service
+      - diff-service
+      - prod-service
+      - div-service
+
+  sum-service:
+    build: ./sum_service
+
+  diff-service:
+    build: ./diff_service
+
+  prod-service:
+    build: ./prod_service
+
+  div-service:
+    build: ./div_service
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
